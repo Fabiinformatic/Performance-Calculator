@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Settings — PerfCalc</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body{padding:18px}
+    .settingsCard{max-width:640px;margin:30px auto;background:var(--card);padding:18px;border-radius:10px}
+    .row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.03)}
+    /* Save button feedback animations */
+    @keyframes flash-green { 0%{transform:scale(1)} 50%{transform:scale(1.03)} 100%{transform:scale(1)} }
+    @keyframes flash-red { 0%{transform:scale(1)} 50%{transform:scale(0.97)} 100%{transform:scale(1)} }
+    .btn.success { animation: flash-green 420ms ease; background: #1db954; color: white; }
+    .btn.error { animation: flash-red 420ms ease; background: #d9534f; color: white; }
+  </style>
+</head>
+<body>
+  <div class="settingsCard">
+    <h2 data-key="Ajustes" style="margin:0 0 12px 0">Ajustes</h2>
+    <div class="row">
+      <div data-key="Modo claro" style="color:var(--muted)">Modo claro</div>
+      <label class="switch">
+        <input id="sThemeToggle" type="checkbox">
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="row">
+      <div style="color:var(--muted)">Sonidos</div>
+      <label class="switch">
+        <input id="sMute" type="checkbox">
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="row">
+      <div style="color:var(--muted)">Actualizaciones</div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button id="checkUpdate" data-key="Buscar actualización" class="btn small">Buscar actualización</button>
+        <button id="downloadUpdate" class="btn small" style="display:none">Descargar</button>
+        <button id="installUpdate" class="btn small" style="display:none">Instalar</button>
+      </div>
+    </div>
+    <div class="row">
+      <div style="color:var(--muted)">Preferencias</div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <select id="sDefaultAc">
+          <option value="A319">A319</option>
+          <option value="A320">A320</option>
+          <option value="A321">A321</option>
+          <option value="A332">A332</option>
+          <option value="A333">A333</option>
+          <option value="A338">A338</option>
+          <option value="A339">A339</option>
+          <option value="A359">A359</option>
+          <option value="A359ULR">A359ULR</option>
+          <option value="A350-1000">A350-1000</option>
+        </select>
+        <select id="sUnits">
+          <option value="metric">Metric (m, kg)</option>
+          <option value="imperial">Imperial (ft, lb)</option>
+        </select>
+        <select id="sLang">
+          <option value="es">🇪🇸  ES (Español)</option>
+          <option value="en">🇬🇧  EN (English)</option>
+          <option value="fr">🇫🇷  FR (Français)</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div style="color:var(--muted)">Changelog</div>
+      <button id="btnChangelog" class="btn small" title="Ver cambios">📋 Ver cambios</button>
+    </div>
+    <div class="row">
+      <div style="color:var(--muted)">Cache / Datos locales</div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button id="clearCache" class="btn small">Limpiar caché</button>
+        <button id="testMetar" class="btn small btn-green">Probar METAR</button>
+      </div>
+    </div>
+    <div class="row">
+      <div style="color:var(--muted)">Acciones</div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button id="sSave" class="btn small">Guardar</button>
+      </div>
+    </div>
+    <div id="updateStatus" style="padding:8px 0;color:var(--muted);font-size:13px">Estado: —</div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+      <button id="sClose" class="btn small">Cerrar</button>
+    </div>
+  </div>
+
+  <script>
+    const themeToggle = document.getElementById('sThemeToggle');
+    const closeBtn = document.getElementById('sClose');
+    const checkBtn = document.getElementById('checkUpdate');
+    const dlBtn = document.getElementById('downloadUpdate');
+    const instBtn = document.getElementById('installUpdate');
+    const statusEl = document.getElementById('updateStatus');
+    const versionEl = document.getElementById('sVersion');
+    // initialize from localStorage
+    themeToggle.checked = localStorage.getItem('themeLight') === '1';
+    themeToggle.addEventListener('change', () => {
+      try {
+        if (themeToggle.checked) document.body.classList.add('light'); else document.body.classList.remove('light');
+        localStorage.setItem('themeLight', themeToggle.checked ? '1' : '0');
+      } catch(e){}
+    });
+    closeBtn.addEventListener('click', () => { window.history.back(); });
+
+    // Changelog navigation
+    const btnChangelog = document.getElementById('btnChangelog');
+    if (btnChangelog) btnChangelog.addEventListener('click', () => {
+      window.location.href = 'changelog.html';
+    });
+
+    // Update-check flow: use electron-updater via IPC
+    async function checkForUpdate() {
+      statusEl.textContent = 'Estado: Buscando...';
+      checkBtn.disabled = true;
+      try {
+        if (window.electronAPI && window.electronAPI.checkForUpdates) {
+          const result = await window.electronAPI.checkForUpdates();
+          if (result.error) {
+            statusEl.textContent = 'Estado: Error al buscar actualizaciones: ' + result.error;
+          } else if (result.available) {
+            statusEl.textContent = `Estado: Nueva versión disponible ${result.info.version}`;
+            dlBtn.style.display = 'inline-block';
+            dlBtn.dataset.version = result.info.version;
+          } else {
+            statusEl.textContent = 'Estado: No hay actualizaciones disponibles';
+          }
+        } else {
+          statusEl.textContent = 'Estado: Actualizaciones no disponibles en este entorno';
+        }
+      } catch (err) {
+        statusEl.textContent = 'Estado: Error al comprobar actualizaciones';
+      }
+      checkBtn.disabled = false;
+    }
+
+    async function downloadUpdate() {
+      dlBtn.disabled = true;
+      statusEl.textContent = 'Estado: Descargando...';
+      try {
+        if (window.electronAPI && window.electronAPI.downloadUpdate) {
+          const result = await window.electronAPI.downloadUpdate();
+          if (result.error) {
+            statusEl.textContent = 'Estado: Error al descargar: ' + result.error;
+          } else {
+            statusEl.textContent = 'Estado: Descargado. Instalando...';
+            instBtn.style.display = 'inline-block';
+          }
+        } else {
+          statusEl.textContent = 'Estado: Descargas no disponibles en este entorno';
+        }
+      } catch (err) {
+        statusEl.textContent = 'Estado: Error al descargar';
+      }
+      dlBtn.disabled = false;
+    }
+
+    async function installUpdate() {
+      instBtn.disabled = true;
+      statusEl.textContent = 'Estado: Instalando...';
+      try {
+        if (window.electronAPI && window.electronAPI.installUpdate) {
+          await window.electronAPI.installUpdate();
+          statusEl.textContent = 'Instalación completada. Reiniciando...';
+        } else {
+          statusEl.textContent = 'Estado: Instalación no disponible en este entorno';
+        }
+      } catch (err) {
+        statusEl.textContent = 'Estado: Error al instalar';
+      }
+      instBtn.disabled = false;
+    }
+
+    checkBtn.addEventListener('click', checkForUpdate);
+    dlBtn.addEventListener('click', downloadUpdate);
+    instBtn.addEventListener('click', installUpdate);
+
+    // New settings wiring: save/load default AC/units and simple actions
+    const defaultAc = document.getElementById('sDefaultAc');
+    const unitsEl = document.getElementById('sUnits');
+    const langEl = document.getElementById('sLang');
+    const muteEl = document.getElementById('sMute');
+    const clearCacheBtn = document.getElementById('clearCache');
+    const testMetarBtn = document.getElementById('testMetar');
+    const saveBtn = document.getElementById('sSave');
+
+    // load saved preferences and save defaults if not set
+    const d = localStorage.getItem('defaultAC') || 'A319';
+    defaultAc.value = d;
+    localStorage.setItem('defaultAC', d);
+    const u = localStorage.getItem('units') || 'metric';
+    unitsEl.value = u;
+    localStorage.setItem('units', u);
+    const l = localStorage.getItem('lang') || 'es';
+    langEl.value = l;
+    localStorage.setItem('lang', l);
+    const m = localStorage.getItem('muteSounds') || '0';
+    muteEl.checked = m === '1';
+    localStorage.setItem('muteSounds', m);
+
+    function saveSettings(){
+      const oldLang = localStorage.getItem('lang');
+      try {
+        localStorage.setItem('defaultAC', defaultAc.value);
+        localStorage.setItem('units', unitsEl.value);
+        localStorage.setItem('lang', langEl.value);
+        localStorage.setItem('muteSounds', muteEl.checked ? '1' : '0');
+        statusEl.textContent = 'Estado: Ajustes guardados';
+        if (saveBtn) { saveBtn.classList.remove('error'); saveBtn.classList.add('success'); setTimeout(()=> saveBtn.classList.remove('success'), 650); }
+        // If language changed, reload to apply
+        if (oldLang !== langEl.value) {
+          setTimeout(() => window.location.reload(), 1000);
+        }
+      } catch(e) {
+        statusEl.textContent = 'Estado: Error guardando ajustes';
+        if (saveBtn) { saveBtn.classList.remove('success'); saveBtn.classList.add('error'); setTimeout(()=> saveBtn.classList.remove('error'), 650); }
+      }
+      setTimeout(()=> statusEl.textContent = 'Estado: —', 1200);
+    }
+
+    defaultAc.addEventListener('change', saveSettings);
+    unitsEl.addEventListener('change', saveSettings);
+    langEl.addEventListener('change', saveSettings);
+    muteEl.addEventListener('change', saveSettings);
+    if (saveBtn) saveBtn.addEventListener('click', saveSettings);
+
+    // Save settings on page unload to ensure persistence
+    window.addEventListener('beforeunload', saveSettings);
+
+    clearCacheBtn.addEventListener('click', () => {
+      try{
+        localStorage.removeItem('presets');
+        localStorage.removeItem('metarConfig');
+        localStorage.removeItem('latestRunways');
+        statusEl.textContent = 'Estado: Caché borrada';
+      } catch(e){ statusEl.textContent = 'Estado: Error al limpiar caché'; }
+      setTimeout(()=> statusEl.textContent = 'Estado: —', 1200);
+    });
+
+    testMetarBtn.addEventListener('click', async () => {
+      try {
+        const icao = prompt('Introduce ICAO para probar METAR (p.ej. LEMD)');
+        if (!icao) return;
+        saveSettings();
+        // Navigate to takeoff page with hash that will auto-trigger METAR fetch
+        window.location.href = 'takeoff.html#metar=' + encodeURIComponent(icao.trim().toUpperCase());
+      } catch(e){ alert('Error al probar METAR: '+(e.message||e)); }
+    });
+
+    // Translations
+    const translations = {
+      en: {
+        'Ajustes': 'Settings',
+        'Modo claro': 'Light mode',
+        'Sonidos': 'Sounds',
+        'Actualizaciones': 'Updates',
+        'Buscar actualización': 'Check for update',
+        'Descargar': 'Download',
+        'Instalar': 'Install',
+        'Preferencias': 'Preferences',
+        'Metric (m, kg)': 'Metric (m, kg)',
+        'Imperial (ft, lb)': 'Imperial (ft, lb)',
+        '🇪🇸  ES (Español)': '🇪🇸  ES (Español)',
+        '🇬🇧  EN (English)': '🇬🇧  EN (English)',
+        '🇫🇷  FR (Français)': '🇫🇷  FR (Français)',
+        'Cache / Datos locales': 'Cache / Local data',
+        'Limpiar caché': 'Clear cache',
+        'Probar METAR': 'Test METAR',
+        'Guardar': 'Save',
+        'Cerrar': 'Close',
+        'Estado: —': 'Status: —',
+        'Introduce ICAO para probar METAR (p.ej. LEMD)': 'Enter ICAO to test METAR (e.g. LEMD)',
+        'Error al probar METAR: ': 'Error testing METAR: ',
+        '📦 Update Available': '📦 Update Available',
+        'Update Now': 'Update Now',
+        'Later': 'Later',
+        'Downloading...': 'Downloading...'
+      },
+      es: {
+        'Ajustes': 'Ajustes',
+        'Modo claro': 'Modo claro',
+        'Sonidos': 'Sonidos',
+        'Actualizaciones': 'Actualizaciones',
+        'Buscar actualización': 'Buscar actualización',
+        'Descargar': 'Descargar',
+        'Instalar': 'Instalar',
+        'Preferencias': 'Preferencias',
+        'Metric (m, kg)': 'Métrico (m, kg)',
+        'Imperial (ft, lb)': 'Imperial (ft, lb)',
+        '🇪🇸  ES (Español)': '🇪🇸  ES (Español)',
+        '🇬🇧  EN (English)': '🇬🇧  EN (English)',
+        '🇫🇷  FR (Français)': '🇫🇷  FR (Français)',
+        'Cache / Datos locales': 'Caché / Datos locales',
+        'Limpiar caché': 'Limpiar caché',
+        'Probar METAR': 'Probar METAR',
+        'Guardar': 'Guardar',
+        'Cerrar': 'Cerrar',
+        'Estado: —': 'Estado: —',
+        'Introduce ICAO para probar METAR (p.ej. LEMD)': 'Introduce ICAO para probar METAR (p.ej. LEMD)',
+        'Error al probar METAR: ': 'Error al probar METAR: ',
+        '📦 Update Available': '📦 Actualización Disponible',
+        'Update Now': 'Actualizar Ahora',
+        'Later': 'Después',
+        'Downloading...': 'Descargando...'
+      },
+      fr: {
+        'Ajustes': 'Paramètres',
+        'Modo claro': 'Mode clair',
+        'Sonidos': 'Sons',
+        'Actualizaciones': 'Mises à jour',
+        'Buscar actualización': 'Vérifier mise à jour',
+        'Descargar': 'Télécharger',
+        'Instalar': 'Installer',
+        'Preferencias': 'Préférences',
+        'Metric (m, kg)': 'Métrique (m, kg)',
+        'Imperial (ft, lb)': 'Impérial (ft, lb)',
+        '🇪🇸  ES (Español)': '🇪🇸  ES (Español)',
+        '🇬🇧  EN (English)': '🇬🇧  EN (English)',
+        '🇫🇷  FR (Français)': '🇫🇷  FR (Français)',
+        'Cache / Datos locales': 'Cache / Données locales',
+        'Limpiar caché': 'Vider cache',
+        'Probar METAR': 'Tester METAR',
+        'Guardar': 'Sauvegarder',
+        'Cerrar': 'Fermer',
+        'Estado: —': 'État: —',
+        'Introduce ICAO para probar METAR (p.ej. LEMD)': 'Entrez ICAO pour tester METAR (ex. LEMD)',
+        'Error al probar METAR: ': 'Erreur lors du test METAR: ',
+        '📦 Update Available': '📦 Mise à Jour Disponible',
+        'Update Now': 'Mettre à Jour Maintenant',
+        'Later': 'Plus Tard',
+        'Downloading...': 'Téléchargement...'
+      }
+    };
+
+    function translate(lang) {
+      const langData = translations[lang] || translations['es'];
+      document.querySelectorAll('[data-key]').forEach(el => {
+        const key = el.getAttribute('data-key');
+        if (langData[key]) {
+          el.textContent = langData[key];
+        }
+      });
+      document.querySelectorAll('[data-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-placeholder');
+        if (langData[key]) {
+          el.placeholder = langData[key];
+        }
+      });
+      document.querySelectorAll('[data-title]').forEach(el => {
+        const key = el.getAttribute('data-title');
+        if (langData[key]) {
+          el.title = langData[key];
+        }
+      });
+    }
+
+    const lang = localStorage.getItem('lang') || 'es';
+    translate(lang);
+    document.documentElement.lang = lang;
+  </script>
+</body>
+</html>

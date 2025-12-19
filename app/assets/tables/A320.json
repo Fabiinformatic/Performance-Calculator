@@ -1,0 +1,81 @@
+{
+  "aircraft": "Airbus A320-200",
+  "conditions": "Sea level, ISA, dry runway, TOGA thrust, CG medio",
+  "flap_setting": "1 (1+F)",
+  "notes": "V-speeds y distancias estimadas según tablas de prestaciones A320 (ver referencias). Valores reales dependen de OAT, altitud, viento, slope, potencia (TOGA/FLEX), contaminacion de pista y CG.",
+  "entries": [
+    {
+      "weight_min_kg": 60000,
+      "weight_max_kg": 70000,
+      "representative_weight_kg": 65000,
+      "v_speeds_representative_kt": {
+        "v1": 133,
+        "vr": 139,
+        "v2": 141
+      },
+      "v_speeds_at_min_weight_kg": {
+        "weight_kg": 60000,
+        "source_table_weight_label": "WT ≈ 132 (1000 lb units)",
+        "v1": 126,
+        "vr": 132,
+        "v2": 135
+      },
+      "v_speeds_at_max_weight_kg": {
+        "weight_kg": 70000,
+        "source_table_weight_label": "WT ≈ 154 (1000 lb units)",
+        "v1": 138,
+        "vr": 144,
+        "v2": 146
+      },
+      "takeoff_ground_roll_m_estimate": {
+        "typical_min_m":  900,
+        "typical_max_m": 1300,
+        "comment": "Estimación para las condiciones indicadas (sea level, ISA, TOGA). La distancia hasta 35 ft será mayor; use charts/FMC para valores exactos."
+      },
+      "source_for_v_speeds": "A320 takeoff V-speeds tables (Flap 1)."
+    },
+    {
+      "weight_min_kg": 70001,
+      "weight_max_kg": 73500,
+      "representative_weight_kg": 71750,
+      "v_speeds_representative_kt": {
+        "v1": 140,
+        "vr": 146,
+        "v2": 148
+      },
+      "v_speeds_at_min_weight_kg": {
+        "weight_kg": 70001,
+        "source_table_weight_label": "WT ≈ 154 (1000 lb units)",
+        "v1": 138,
+        "vr": 144,
+        "v2": 146
+      },
+      "v_speeds_at_max_weight_kg": {
+        "weight_kg": 73500,
+        "source_table_weight_label": "WT ≈ 162 (1000 lb units)",
+        "v1": 142,
+        "vr": 148,
+        "v2": 150
+      },
+      "takeoff_ground_roll_m_estimate": {
+        "typical_min_m": 1100,
+        "typical_max_m": 1500,
+        "comment": "Peso más alto → velocidades y distancia aumentan. En condiciones calientes/altas/cola viento la distancia sube mucho."
+      },
+      "source_for_v_speeds": "A320 takeoff V-speeds tables (Flap 1)."
+    }
+  ],
+  "implementation_tips": {
+    "interpolation": "Si tu simulador necesita velocidades para cualquier peso, interpola linealmente entre filas de tabla (o usa la MCDU algorítmica).",
+    "adjustments": [
+      "Aumenta V1/VR/V2 +1 kt por cada 1,000 kg de ajuste CG/condición si lo indica el manual (consulta tablas).",
+      "Aplica correcciones por altitud (pressure altitude) y OAT antes de usar la tabla.",
+      "Si usas FLEX (reduced thrust) ten en cuenta que puede requerir comprobar límites max TOW y ajustar speeds según procedimiento."
+    ]
+  },
+  "references": [
+    "A320 performance / V-speeds tables (tablas de takeoff V1/VR/V2, flap 1) — (tabla consultada).",
+    "Discusión y procedimientos reales sobre flap 1/2/3 para despegue (práctica común: flap 1 en pistas largas, flap 2 en la mayoría de operadores).",
+    "Definiciones y método de cálculo de takeoff distance (TOD/TOR) — Skybrary / manuales de performance."
+  ]
+}

@@ -1,0 +1,39 @@
+[
+  {
+    "aircraft": "Airbus A330-200 (A332)",
+    "flap_setting": "1 (1+F)",
+    "conditions": "Sea level, ISA, dry runway, TOGA thrust, CG medio",
+    "entries": [
+      {
+        "weight_min_kg": 120000,
+        "weight_max_kg": 160000,
+        "representative_weight_kg": 140000,
+        "v_speeds_kt": {
+          "v1": 138,
+          "vr": 145,
+          "v2": 150
+        },
+        "takeoff_ground_roll_m_estimate": {
+          "typical_min_m": 1500,
+          "typical_max_m": 2300,
+          "note": "Despegue hasta 35 ft será mayor; valores dependen de OAT/altitud/viento/FLEX/CG."
+        }
+      },
+      {
+        "weight_min_kg": 160001,
+        "weight_max_kg": 229000,
+        "representative_weight_kg": 195000,
+        "v_speeds_kt": {
+          "v1": 145,
+          "vr": 152,
+          "v2": 157
+        },
+        "takeoff_ground_roll_m_estimate": {
+          "typical_min_m": 2000,
+          "typical_max_m": 3000,
+          "note": "Rango alto de masa → incrementa V-speeds y distancia significativamente."
+        }
+      }
+    ]
+  }
+]

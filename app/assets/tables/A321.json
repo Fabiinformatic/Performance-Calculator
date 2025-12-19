@@ -1,0 +1,35 @@
+{
+  "aircraft": "Airbus A321-200",
+  "flap_setting": "1 (1+F)",
+  "conditions": "Sea level, ISA, dry runway, TOGA thrust, CG medio",
+  "entries": [
+    {
+      "weight_min_kg": 75000,
+      "weight_max_kg": 85000,
+      "representative_weight_kg": 80000,
+      "v_speeds_kt": {
+        "v1": 142,
+        "vr": 148,
+        "v2": 150
+      },
+      "takeoff_ground_roll_m": {
+        "typical_min_m": 1300,
+        "typical_max_m": 1650
+      }
+    },
+    {
+      "weight_min_kg": 85001,
+      "weight_max_kg": 93000,
+      "representative_weight_kg": 89000,
+      "v_speeds_kt": {
+        "v1": 148,
+        "vr": 154,
+        "v2": 156
+      },
+      "takeoff_ground_roll_m": {
+        "typical_min_m": 1600,
+        "typical_max_m": 2100
+      }
+    }
+  ]
+}

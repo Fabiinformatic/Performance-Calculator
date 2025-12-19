@@ -1,0 +1,38 @@
+[
+  {
+    "aircraft": "Airbus A330-800neo (A338)",
+    "flap_setting": "1 (1+F)",
+    "conditions": "Sea level, ISA, dry runway, TOGA thrust, CG medio",
+    "note": "NEO: motores más eficientes → normalmente algo menos distancia que la versión CEO en iguales condiciones.",
+    "entries": [
+      {
+        "weight_min_kg": 140000,
+        "weight_max_kg": 180000,
+        "representative_weight_kg": 160000,
+        "v_speeds_kt": {
+          "v1": 136,
+          "vr": 143,
+          "v2": 148
+        },
+        "takeoff_ground_roll_m_estimate": {
+          "typical_min_m": 1400,
+          "typical_max_m": 2200
+        }
+      },
+      {
+        "weight_min_kg": 180001,
+        "weight_max_kg": 251000,
+        "representative_weight_kg": 215000,
+        "v_speeds_kt": {
+          "v1": 144,
+          "vr": 150,
+          "v2": 155
+        },
+        "takeoff_ground_roll_m_estimate": {
+          "typical_min_m": 1800,
+          "typical_max_m": 2800
+        }
+      }
+    ]
+  }
+]

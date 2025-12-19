@@ -1,0 +1,35 @@
+{
+  "aircraft": "Airbus A319-100",
+  "flap_setting": "1 (1+F)",
+  "conditions": "Sea level, ISA, dry runway, TOGA thrust, CG medio",
+  "entries": [
+    {
+      "weight_min_kg": 55000,
+      "weight_max_kg": 62000,
+      "representative_weight_kg": 58500,
+      "v_speeds_kt": {
+        "v1": 124,
+        "vr": 129,
+        "v2": 132
+      },
+      "takeoff_ground_roll_m": {
+        "typical_min_m": 850,
+        "typical_max_m": 1100
+      }
+    },
+    {
+      "weight_min_kg": 62001,
+      "weight_max_kg": 68000,
+      "representative_weight_kg": 65000,
+      "v_speeds_kt": {
+        "v1": 130,
+        "vr": 136,
+        "v2": 138
+      },
+      "takeoff_ground_roll_m": {
+        "typical_min_m": 1000,
+        "typical_max_m": 1300
+      }
+    }
+  ]
+}

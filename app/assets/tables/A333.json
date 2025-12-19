@@ -1,0 +1,37 @@
+[
+  {
+    "aircraft": "Airbus A330-300 (A333)",
+    "flap_setting": "1 (1+F)",
+    "conditions": "Sea level, ISA, dry runway, TOGA thrust, CG medio",
+    "entries": [
+      {
+        "weight_min_kg": 150000,
+        "weight_max_kg": 190000,
+        "representative_weight_kg": 170000,
+        "v_speeds_kt": {
+          "v1": 142,
+          "vr": 149,
+          "v2": 153
+        },
+        "takeoff_ground_roll_m_estimate": {
+          "typical_min_m": 1600,
+          "typical_max_m": 2400
+        }
+      },
+      {
+        "weight_min_kg": 190001,
+        "weight_max_kg": 242000,
+        "representative_weight_kg": 216000,
+        "v_speeds_kt": {
+          "v1": 148,
+          "vr": 155,
+          "v2": 159
+        },
+        "takeoff_ground_roll_m_estimate": {
+          "typical_min_m": 2100,
+          "typical_max_m": 3200
+        }
+      }
+    ]
+  }
+]

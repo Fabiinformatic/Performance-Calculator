@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Welcome — PerfCalc</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body { background: white; color: black; font-family: Arial, sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+    .welcome { max-width: 500px; margin: 0 auto; padding: 30px; text-align: center; background: #f8f9fa; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+    h1 { font-size: 2em; margin-bottom: 15px; color: #007bff; }
+    p { font-size: 1em; line-height: 1.6; margin: 15px 0; }
+    .lang-select { margin: 20px 0; }
+    .lang-select label { display: block; margin: 8px; font-size: 1em; }
+    .btn { background: #007bff; color: white; border: none; padding: 12px 24px; font-size: 1em; cursor: pointer; border-radius: 5px; margin: 8px; }
+    .btn:hover { background: #0056b3; }
+    .intro { display: none; }
+    .intro.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="welcome">
+    <div id="langStep">
+      <h1>Welcome to PerfCalc</h1>
+      <p>Please select your language:</p>
+      <div class="lang-select">
+        <label><input type="radio" name="lang" value="en" checked> English</label>
+        <label><input type="radio" name="lang" value="es"> Español</label>
+        <label><input type="radio" name="lang" value="fr"> Français</label>
+      </div>
+      <button id="nextLang" class="btn" data-key="Next">Next</button>
+    </div>
+    <div id="introStep" class="intro">
+      <h1>PerfCalc V1.3</h1>
+      <p>PerfCalc is a performance calculator for Airbus aircraft takeoff and landing operations.</p>
+      <p>It provides accurate calculations based on aircraft type, weight, weather conditions, and runway data.</p>
+      <p>Features include:</p>
+      <ul style="text-align: left; display: inline-block; list-style: none; padding: 0;">
+        <li>✅ Takeoff performance for A319, A320, A321, A330, A350</li>
+        <li>✅ Landing performance calculations</li>
+        <li>✅ METAR weather data integration</li>
+        <li>✅ Runway database with real-world data</li>
+        <li>✅ Customizable settings and units</li>
+      </ul>
+      <button id="startBtn" class="btn" data-key="StartTutorial">Start Tutorial</button>
+    </div>
+  </div>
+  <script>
+    // Translations for welcome page
+    const translations = {
+      en: {
+        'Next': 'Next',
+        'StartTutorial': 'Start Tutorial'
+      },
+      es: {
+        'Next': 'Siguiente',
+        'StartTutorial': 'Iniciar Tutorial'
+      },
+      fr: {
+        'Next': 'Suivant',
+        'StartTutorial': 'Démarrer le Tutoriel'
+      }
+    };
+
+    function translate(lang) {
+      const langData = translations[lang] || translations['en'];
+      document.querySelectorAll('[data-key]').forEach(el => {
+        const key = el.getAttribute('data-key');
+        if (langData[key]) {
+          el.textContent = langData[key];
+        }
+      });
+    }
+
+    // Apply current language
+    const currentLang = localStorage.getItem('lang') || 'en';
+    translate(currentLang);
+
+    const langStep = document.getElementById('langStep');
+    const introStep = document.getElementById('introStep');
+    const nextLang = document.getElementById('nextLang');
+    const startBtn = document.getElementById('startBtn');
+
+    nextLang.addEventListener('click', () => {
+      const selectedLang = document.querySelector('input[name="lang"]:checked').value;
+      localStorage.setItem('lang', selectedLang);
+      translate(selectedLang); // Update button text immediately
+      langStep.style.display = 'none';
+      introStep.classList.add('show');
+    });
+
+    startBtn.addEventListener('click', () => {
+      localStorage.setItem('hasSeenWelcome', 'true');
+      localStorage.setItem('tutorialMode', 'true');
+      window.location.href = 'takeoff.html';
+    });
+  </script>
+</body>
+</html></content>

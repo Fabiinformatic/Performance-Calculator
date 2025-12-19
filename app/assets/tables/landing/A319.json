@@ -1,0 +1,55 @@
+{
+  "aircraft": "Airbus A319-100",
+  "max_landing_weight_kg": 62500,
+  "conditions": "Sea level, ISA, dry runway, CONF FULL, CG medio",
+  "flap_setting": "FULL",
+  "notes": "A319 MLW = 62 500 kg; landing performance above MLW no está certificada. VREF values are estimates based on the certified final approach speed at MLW and interpolation — use FMGC/OM for exact values.",
+  "entries": [
+    {
+      "weight_min_kg": 45000,
+      "weight_max_kg": 55999,
+      "representative_weight_kg": 55000,
+      "v_speeds_representative_kt": {
+        "vref": 118
+      },
+      "v_speeds_at_min_weight_kg": {
+        "weight_kg": 45000,
+        "vref": 113,
+        "note": "approximate interpolation — consult FMGC/OM for precise."
+      },
+      "v_speeds_at_max_weight_kg": {
+        "weight_kg": 55999,
+        "vref": 119
+      },
+      "landing_distance_m_estimate": {
+        "typical_min_m": 900,
+        "typical_max_m": 1300,
+        "comment": "Estimación 50 ft → stop; corregir según temperatura, viento y configuración de reversa/autobrake."
+      },
+      "source_for_v_speeds": "Airbus A319 Aircraft Characteristics (final approach speed at MLW = 126 kt) and interpolation guidance."
+    },
+    {
+      "weight_min_kg": 56000,
+      "weight_max_kg": 62500,
+      "representative_weight_kg": 60000,
+      "v_speeds_representative_kt": {
+        "vref": 123
+      },
+      "v_speeds_at_min_weight_kg": {
+        "weight_kg": 56000,
+        "vref": 120
+      },
+      "v_speeds_at_max_weight_kg": {
+        "weight_kg": 62500,
+        "vref": 126,
+        "note": "62 500 kg = MLW for A319; official final approach speed at MLW ≈126 kt."
+      },
+      "landing_distance_m_estimate": {
+        "typical_min_m": 1050,
+        "typical_max_m": 1450,
+        "comment": "Estimación 50 ft → stop; usar tablas oficiales para planificación."
+      },
+      "source_for_v_speeds": "Airbus A319 Aircraft Characteristics (final approach speed at MLW = 126 kt)."
+    }
+  ]
+}

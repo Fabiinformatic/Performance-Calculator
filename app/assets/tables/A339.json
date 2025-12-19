@@ -1,0 +1,39 @@
+[
+  {
+    "aircraft": "Airbus A330-900neo (A339)",
+    "flap_setting": "1 (1+F)",
+    "conditions": "Sea level, ISA, dry runway, TOGA thrust, CG medio",
+    "note": "A330-900 (A339) es la versión mayor del neo; pesos y distancias suelen ser algo superiores al A338.",
+    "entries": [
+      {
+        "weight_min_kg": 150000,
+        "weight_max_kg": 200000,
+        "representative_weight_kg": 175000,
+        "v_speeds_kt": {
+          "v1": 140,
+          "vr": 147,
+          "v2": 151
+        },
+        "takeoff_ground_roll_m_estimate": {
+          "typical_min_m": 1500,
+          "typical_max_m": 2400
+        }
+      },
+      {
+        "weight_min_kg": 200001,
+        "weight_max_kg": 251000,
+        "representative_weight_kg": 225000,
+        "v_speeds_kt": {
+          "v1": 148,
+          "vr": 155,
+          "v2": 159
+        },
+        "takeoff_ground_roll_m_estimate": {
+          "typical_min_m": 2000,
+          "typical_max_m": 3200
+        }
+      }
+    ]
+  }
+]
+

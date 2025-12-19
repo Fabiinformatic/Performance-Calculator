@@ -1,0 +1,81 @@
+{
+  "aircraft": "Airbus A350-1000 (A350-1000)",
+  "conditions": "Sea level, ISA, dry runway, TOGA thrust, CG medio",
+  "flap_setting": "1 (1+F) / según operador",
+  "notes": "A350-1000 es la variante más pesada de la familia A350; velocidades y distancias son superiores respecto a la -900. Estimaciones sólo para referencia; usa AFM/FCOM/MCDU para uso real.",
+  "entries": [
+    {
+      "weight_min_kg": 220000,
+      "weight_max_kg": 270000,
+      "representative_weight_kg": 245000,
+      "v_speeds_representative_kt": {
+        "v1": 160,
+        "vr": 165,
+        "v2": 170
+      },
+      "v_speeds_at_min_weight_kg": {
+        "weight_kg": 220000,
+        "source_table_weight_label": "WT ≈ 486 (1000 lb units)",
+        "v1": 152,
+        "vr": 158,
+        "v2": 162
+      },
+      "v_speeds_at_max_weight_kg": {
+        "weight_kg": 270000,
+        "source_table_weight_label": "WT ≈ 595 (1000 lb units)",
+        "v1": 170,
+        "vr": 175,
+        "v2": 180
+      },
+      "takeoff_ground_roll_m_estimate": {
+        "typical_min_m": 1600,
+        "typical_max_m": 3200,
+        "comment": "Variante pesada: distancias y velocidades sensiblemente mayores que -900. La distancia hasta 35 ft puede superar el rango indicado en condiciones adversas."
+      },
+      "source_for_v_speeds": "A350-1000 takeoff performance / FCOM tables (Flap 1)."
+    },
+    {
+      "weight_min_kg": 270001,
+      "weight_max_kg": 316000,
+      "representative_weight_kg": 293000,
+      "v_speeds_representative_kt": {
+        "v1": 170,
+        "vr": 175,
+        "v2": 180
+      },
+      "v_speeds_at_min_weight_kg": {
+        "weight_kg": 270001,
+        "source_table_weight_label": "WT ≈ 595 (1000 lb units)",
+        "v1": 168,
+        "vr": 173,
+        "v2": 178
+      },
+      "v_speeds_at_max_weight_kg": {
+        "weight_kg": 316000,
+        "source_table_weight_label": "WT ≈ 697 (1000 lb units)",
+        "v1": 175,
+        "vr": 180,
+        "v2": 185
+      },
+      "takeoff_ground_roll_m_estimate": {
+        "typical_min_m": 2200,
+        "typical_max_m": 3800,
+        "comment": "Carga cercana al MTOW → distancias muy largas; verifica siempre con tablas oficiales y restricciones de aeródromo."
+      },
+      "source_for_v_speeds": "A350-1000 takeoff performance / FCOM tables (Flap 1)."
+    }
+  ],
+  "implementation_tips": {
+    "interpolation": "Interpolar entre filas de tabla por peso o implementar cálculo MCDU-like para precisión.",
+    "adjustments": [
+      "Siempre aplicar correcciones de altitud y OAT.",
+      "Aumentar V-speeds si el manual/operador lo exige por CG o condiciones especiales.",
+      "FLEX: comprobar límites y márgenes antes de aplicar reduced thrust."
+    ]
+  },
+  "references": [
+    "Airbus A350-1000 aircraft characteristics / FCOM / AFM.",
+    "Documentación oficial Airbus sobre takeoff performance.",
+    "Material general sobre cálculo de takeoff (Skybrary)."
+  ]
+}

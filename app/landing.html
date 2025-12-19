@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Landing Calculator — PerfCalc</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <h1 class="brand">PerfCalc</h1>
+      <div style="margin-left:auto;display:flex;align-items:center;gap:12px">
+        <div id="versionLabel" style="color:var(--muted);font-size:13px">V1.3</div>
+        <button id="btnTheme" class="btn small" title="Ajustes">⚙️</button>
+        <button id="btnChangelog" class="btn small" title="Changelog">📋</button>
+        <button id="navTakeoff" class="btn small" title="Takeoff">Takeoff</button>
+        <button id="navLanding" class="btn small" title="Landing">Landing</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- LEFT: Airport + Weather -->
+      <section class="card" id="airportCard">
+        <h2 class="sectionTitle" data-key="Airport">Airport</h2>
+
+        <div class="row">
+          <div id="warnings" style="color: darkred; font-weight:600; margin-top:8px;"></div>
+          <label data-key="ICAO">ICAO:
+            <input id="icao" placeholder="e.g. LEMD" title="Enter the ICAO code of the airport" />
+          </label>
+          <button id="btnGetMetar" class="btn small btn-green" data-key="GetMETAR">Get METAR &amp; APT/DATA</button>
+        </div>
+
+        <div class="row rwyRow">
+          <label data-key="Runway">Runway:
+            <select id="runwaySelect" title="Select the runway"><option value="">-- Select --</option></select>
+          </label>
+        </div>
+
+        <div class="row">
+          <label data-key="RunwayLength">Runway Length:
+            <input id="runwayLen" type="number" placeholder="m" />
+          </label>
+          <label data-key="RunwayHeading">Runway Heading:
+            <input id="runwayHeading" type="number" placeholder="Deg" />
+          </label>
+        </div>
+
+        <div class="row">
+          <label data-key="RunwayCondition">Runway Condition:
+            <select id="runwayCond"><option>Dry</option><option>Wet</option><option>Contaminated</option></select>
+          </label>
+          <label data-key="AirportElevation">Airport Elevation:
+            <input id="airportElev" type="number" placeholder="ft" />
+          </label>
+        </div>
+
+        <hr class="sep" />
+
+        <h2 class="sectionTitle" data-key="Weather">Weather</h2>
+
+        <div class="row">
+          <label data-key="QNH">QNH:
+            <input id="qnh" type="number" placeholder="hPa" title="QNH in hPa" />
+          </label>
+          <label data-key="Temperature">Temperature:
+            <input id="temp" type="number" placeholder="°C" title="Temperature in °C" />
+          </label>
+        </div>
+
+        <div class="row">
+          <label data-key="Wind">Wind:
+            <input id="windDir" type="number" placeholder="Deg" title="Wind direction in degrees" />
+            <input id="windSpd" type="number" placeholder="kt" title="Wind speed in knots" />
+          </label>
+        </div>
+
+        <div id="metarRaw" class="metarBox">METAR: —</div>
+      </section>
+
+      <!-- CENTER: Aircraft + Landing Controls -->
+      <section class="card" id="aircraftCard">
+        <h2 class="sectionTitle" data-key="Aircraft">Aircraft</h2>
+
+        <div class="row">
+          <label data-key="AircraftType">A/C Type:
+            <select id="acType">
+              <option value="A319">A319</option>
+              <option value="A320">A320</option>
+              <option value="A321">A321</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="row">
+          <label data-key="LandingWeight">Landing Weight (kg):
+            <input id="ldgWeight" type="number" placeholder="xxxxx kg" />
+          </label>
+        </div>
+
+        <div class="row">
+          <label data-key="Autobrake">Autobrake:
+            <select id="autobrake">
+              <option value="LOW">LOW</option>
+              <option value="MED">MED</option>
+            </select>
+          </label>
+          <label data-key="Reverser">Reverser:
+            <select id="reverser">
+              <option value="MAX">MAX</option>
+              <option value="IDL">IDL</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="row">
+          <label data-key="Autoland">Autoland:
+            <select id="autoland">
+              <option value="No">No</option>
+              <option value="Yes">Yes</option>
+            </select>
+          </label>
+          <label data-key="Flap">Flap:
+            <select id="flap">
+              <option value="3">3</option>
+              <option value="FULL">FULL</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="row">
+          <label data-key="AutoThrust">Auto Thrust:
+            <select id="autothrust">
+              <option value="On">On</option>
+              <option value="Off">Off</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="btnCalcLanding" class="btn primary" data-key="Calculate">CALCULATE</button>
+          <button id="btnBack" class="btn" data-key="Back">Back</button>
+        </div>
+      </section>
+
+      <!-- RIGHT: Visual / Windsock / Results -->
+      <aside class="card" id="visualCard">
+        <div class="windPanel">
+          <div class="windHeading" data-key="Wind">Wind</div>
+          <div id="windText" class="windText">000 deg / 0kt</div>
+          <div class="windComps">Headwind: <span id="headwind">0</span> kt • Crosswind: <span id="crosswind">0</span> kt</div>
+          <div id="windWarnings"></div>
+          <div class="windsockWrap">
+            <div id="windsock" class="windsock"></div>
+          </div>
+        </div>
+        <div class="rwyVisual">
+          <div id="rwyLabel" class="rwyLabel">RWY —</div>
+          <div class="runway" id="runwayVis">
+            <div class="rwyTopLabel" id="rwyTopLabel">??</div>
+            <div class="takeoffBar" id="takeoffBar"></div>
+            <div class="stopMarker" id="stopMarker">STOP</div>
+            <div class="rwyMidLen" id="rwyMidLen">-- m</div>
+            <div class="centerline"></div>
+            <div class="rwyBottomLabel" id="rwyBottomLabel">??</div>
+          </div>
+        </div>
+
+        <div class="results">
+          <div class="resultsHeader" id="resultsHeader" data-key="LandingRwy">LANDING RWY <span id="resultsRwy">--</span></div>
+          <div class="resultsGrid">
+            <div class="resultCol">
+              <div class="resultRowLabel" data-key="TDSpeed">TD SPEED</div>
+              <div class="resultValue" id="rTD">--</div>
+            </div>
+            <div class="resultCol">
+              <div class="resultRowLabel" data-key="LDReq">LD REQ</div>
+              <div class="resultValue" id="rLD">--</div>
+            </div>
+            <div class="resultCol">
+              <div class="resultRowLabel" data-key="AutoBrake">AUTO BRAKE</div>
+              <div class="resultValue" id="rAutoBrake">--</div>
+            </div>
+          </div>
+
+          <div class="resultsGrid" style="margin-top:8px;">
+            <div class="resultCol">
+              <div class="resultRowLabel" data-key="REV">REV</div>
+              <div class="resultValue" id="rRev">--</div>
+            </div>
+            <div class="resultCol">
+              <div class="resultRowLabel" data-key="FLAP">FLAP</div>
+              <div class="resultValue" id="rFlap">--</div>
+            </div>
+            <div class="resultCol">
+              <div class="resultRowLabel" data-key="AutoThr">AUTO THR</div>
+              <div class="resultValue" id="rAutothrust">--</div>
+            </div>
+          </div>
+
+          <hr class="sep" />
+
+          <div class="resultsGrid">
+            <div class="resultCol">
+              <div class="resultRowLabel" data-key="StopMarginLow">STOP MARGIN LOW</div>
+              <div class="resultValue" id="rStopMarginLow">--</div>
+            </div>
+            <div class="resultCol">
+              <div class="resultRowLabel" data-key="StopMarginMed">STOP MARGIN MED</div>
+              <div class="resultValue" id="rStopMarginMed">--</div>
+            </div>
+            <div class="resultCol">
+              <div class="resultRowLabel" data-key="LandingStatus">STATUS</div>
+              <div class="resultValue" id="rLandingStatus">--</div>
+            </div>
+          </div>
+
+        </div>
+      </aside>
+    </main>
+
+    <footer class="foot">Landing calculator — Fabiii</footer>
+  </div>
+
+  <script src="sound.js"></script>
+  <script src="script.js"></script>
+  <script>
+    // Cálculo de landing (usa misma animación / METAR / pista ya proporcionada por script.js)
+    const btnBack = document.getElementById('btnBack');
+    if (btnBack) btnBack.addEventListener('click', (ev) => { ev.preventDefault(); window.location.href = 'takeoff.html'; });
+
+    const calcBtn = document.getElementById('btnCalcLanding');
+    if(calcBtn) calcBtn.addEventListener('click', async () => {
+      try{ if (typeof playCalculateSound === 'function') playCalculateSound(); } catch(e){}
+      const flap = document.getElementById('flap').value;
+      const wt = Number(document.getElementById('ldgWeight').value) || 80000;
+      const ac = document.getElementById('acType').value;
+
+      // Load landing data if not cached
+      if (!landingData[ac]) {
+        landingData[ac] = await loadAircraftTable(ac, 'landing');
+      }
+      const tableData = landingData[ac];
+
+      if (!tableData || !tableData.entries) {
+        alert('Landing performance data not available for ' + ac);
+        return;
+      }
+
+      // Weight validation
+      const weightBounds = getWeightBounds(tableData, ac);
+      let warningMessages = [];
+      let hasWarning = false;
+
+      if (weightBounds.max > 0) {
+        if (wt < weightBounds.min || wt > weightBounds.max) {
+          warningMessages.push(`Landing weight fuera de límites (${weightBounds.min}–${weightBounds.max} kg).`);
+          hasWarning = true;
+        }
+      }
+
+      // Wind components
+      const rHead = Number(document.getElementById('runwayHeading').value || 0);
+      const comps = windComponents(Number(document.getElementById('windDir').value||0), Number(document.getElementById('windSpd').value||0), rHead);
+
+      // Crosswind limit check
+      const crosswindLimit = 15; // kt
+      if (Math.abs(comps.cross) > crosswindLimit) {
+        warningMessages.push(`Crosswind ${Math.abs(comps.cross)}kt exceeds recommended limit of ${crosswindLimit}kt.`);
+        hasWarning = true;
+      }
+
+      // Tailwind consideration
+      if (comps.head < 0) {
+        const tailwind = Math.abs(comps.head);
+        warningMessages.push(`Tailwind ${tailwind}kt detected. Performance may be reduced.`);
+        hasWarning = true;
+      }
+
+      if (hasWarning) {
+        const warningModal = document.getElementById('warningModal');
+        const warningText = document.getElementById('warningText');
+        const closeWarning = document.getElementById('closeWarning');
+        warningText.textContent = warningMessages.join(' ');
+        warningModal.style.display = 'flex';
+        closeWarning.onclick = () => {
+          warningModal.style.display = 'none';
+        };
+        return; // Block calculation if warnings present
+      }
+
+      // Find appropriate entry based on weight
+      let selectedEntry = null;
+      for (const entry of tableData.entries) {
+        if (wt >= entry.weight_min_kg && wt <= entry.weight_max_kg) {
+          selectedEntry = entry;
+          break;
+        }
+      }
+      if (!selectedEntry && tableData.entries.length > 0) {
+        selectedEntry = tableData.entries[0];
+      }
+
+      let landingDist = 1500; // default
+      let vref = 130; // default
+      if (selectedEntry) {
+        const vSpeeds = selectedEntry.v_speeds_representative_kt || {};
+        vref = vSpeeds.vref || 130;
+        const distEst = selectedEntry.landing_distance_m_estimate;
+        if (distEst && typeof distEst === 'object') {
+          const minD = Number(distEst.typical_min_m || 0);
+          const maxD = Number(distEst.typical_max_m || 0);
+          landingDist = Math.round((minD + maxD) / 2);
+        }
+      }
+
+      // Adjust for conditions
+      const cond = document.getElementById('runwayCond').value;
+      const reverser = document.getElementById('reverser').value;
+      const autobrake = document.getElementById('autobrake').value;
+
+      const autobrakeMultipliers = {
+        'LOW': 1.1,
+        'MED': 0.9
+      };
+
+      let conditionMultiplier = 1;
+      if (cond === 'Wet') conditionMultiplier *= 1.15;
+      if (cond === 'Contaminated') conditionMultiplier *= 1.35;
+      if (reverser === 'MAX') conditionMultiplier *= 0.9;
+
+      const baseLandingDist = landingDist;
+      const distLow = Math.round(baseLandingDist * conditionMultiplier * autobrakeMultipliers['LOW']);
+      const distMed = Math.round(baseLandingDist * conditionMultiplier * autobrakeMultipliers['MED']);
+      landingDist = autobrake === 'LOW' ? distLow : distMed;
+
+      const runwayLenM = Number(document.getElementById('runwayLen').value || 0);
+      const stopMarginLow = runwayLenM - distLow;
+      const stopMarginMed = runwayLenM - distMed;
+      const selectedMargin = autobrake === 'LOW' ? stopMarginLow : stopMarginMed;
+
+      // Set colors
+      const getColor = (margin) => margin > 300 ? 'green' : margin > 0 ? 'orange' : 'red';
+      const getStatus = (margin) => margin > 300 ? 'SAFE' : margin > 0 ? 'CAUTION' : 'DANGER';
+
+      document.getElementById('rStopMarginLow').textContent = stopMarginLow + ' m';
+      document.getElementById('rStopMarginLow').style.color = getColor(stopMarginLow);
+      document.getElementById('rStopMarginMed').textContent = stopMarginMed + ' m';
+      document.getElementById('rStopMarginMed').style.color = getColor(stopMarginMed);
+      document.getElementById('rLandingStatus').textContent = getStatus(selectedMargin);
+      document.getElementById('rLandingStatus').style.color = getColor(selectedMargin);
+
+      document.getElementById('rTD').textContent = vref + ' kt';
+      document.getElementById('rLD').textContent = landingDist + ' m';
+      document.getElementById('rAutoBrake').textContent = autobrake;
+      document.getElementById('rRev').textContent = reverser;
+      document.getElementById('rFlap').textContent = flap;
+      document.getElementById('rAutothrust').textContent = document.getElementById('autothrust').value;
+
+      // Animación de pista para landing (igual que takeoff)
+      try {
+        const runwayVis = document.getElementById('runwayVis');
+        const takeoffBar = document.getElementById('takeoffBar');
+        const stopMarker = document.getElementById('stopMarker');
+        const runwayLenInput = document.getElementById('runwayLen');
+        const runwayLenM = Number(runwayLenInput && runwayLenInput.value || 0);
+        if (runwayVis && takeoffBar && runwayLenM > 0) {
+          const visRect = runwayVis.getBoundingClientRect();
+          const visH = runwayVis.clientHeight || visRect.height;
+          const visW = runwayVis.clientWidth || visRect.width;
+          const paddingV = 12;
+          const paddingH = 16;
+          const innerH = Math.max(2, visH - paddingV);
+          const innerW = Math.max(2, visW - paddingH);
+          const fullBarPx = innerH;
+
+          // takeoffBar (blue) fills entire runway
+          takeoffBar.style.left = (paddingH/2) + 'px';
+          takeoffBar.style.width = innerW + 'px';
+          takeoffBar.style.bottom = (paddingV/2) + 'px';
+          takeoffBar.style.top = 'auto';
+          takeoffBar.style.height = fullBarPx + 'px';
+          takeoffBar.textContent = '';
+
+          // stopMarker (red) at top, height proportional to stop margin
+          const stopHpx = Math.max(8, Math.round((selectedMargin / runwayLenM) * innerH));
+          stopMarker.style.width = innerW + 'px';
+          stopMarker.style.left = (paddingH/2) + 'px';
+          stopMarker.style.height = stopHpx + 'px';
+          stopMarker.style.top = (paddingV/2) + 'px';
+          stopMarker.style.bottom = 'auto';
+          stopMarker.textContent = `STOP ${selectedMargin}m`;
+          stopMarker.style.opacity = 1;
+        }
+      } catch(e){}
+    });
+
+    // Changelog navigation
+    const btnChangelog = document.getElementById('btnChangelog');
+    if (btnChangelog) btnChangelog.addEventListener('click', () => {
+      window.location.href = 'changelog.html';
+    });
+  </script>
+
+  <!-- Warning modal -->
+  <div id="warningModal" class="modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(5px);align-items:center;justify-content:center;z-index:70">
+    <div style="width:400px;background:var(--card);padding:24px;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,0.8);text-align:center">
+      <h3 style="margin:0 0 12px 0;color:#ff6b6b">⚠️ Advertencia</h3>
+      <p id="warningText" style="margin:0 0 20px 0;line-height:1.5"></p>
+      <button id="closeWarning" class="btn">Entendido</button>
+    </div>
+  </div>
+
+  <!-- Update modal -->
+  <div id="updateModal" class="modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(5px);align-items:center;justify-content:center;z-index:70">
+    <div style="width:500px;background:var(--card);padding:24px;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,0.8);text-align:center">
+      <h3 style="margin:0 0 12px 0;color:#4CAF50">📦 Update Available</h3>
+      <p id="updateInfo" style="margin:0 0 20px 0;line-height:1.5"></p>
+      <div id="updateChangelog" style="max-height:200px;overflow-y:auto;margin:0 0 20px 0;padding:10px;background:var(--bg);border-radius:8px;text-align:left;font-size:14px;"></div>
+      <div style="display:flex;gap:10px;justify-content:center;">
+        <button id="updateNow" class="btn">Update Now</button>
+        <button id="updateLater" class="btn">Later</button>
+      </div>
+      <div id="updateProgress" style="margin-top:15px;display:none;">
+        <div style="width:100%;height:8px;background:#ddd;border-radius:4px;overflow:hidden;">
+          <div id="progressBar" style="width:0%;height:100%;background:#4CAF50;transition:width 0.3s;"></div>
+        </div>
+        <p id="progressText" style="margin:5px 0 0 0;font-size:12px;color:var(--muted);">Downloading...</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

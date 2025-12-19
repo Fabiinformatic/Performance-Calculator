@@ -1,0 +1,81 @@
+{
+  "aircraft": "Airbus A350-900 (A359)",
+  "conditions": "Sea level, ISA, dry runway, TOGA thrust, CG medio",
+  "flap_setting": "1 (1+F)",
+  "notes": "V-speeds y distancias estimadas según tablas/FCOM A350 (ver referencias). Valores reales dependen de OAT, altitud, viento, slope, potencia (TOGA/FLEX), contaminación de pista y CG. Usa AFM/FCOM/MCDU para datos operativos.",
+  "entries": [
+    {
+      "weight_min_kg": 150000,
+      "weight_max_kg": 200000,
+      "representative_weight_kg": 175000,
+      "v_speeds_representative_kt": {
+        "v1": 150,
+        "vr": 155,
+        "v2": 160
+      },
+      "v_speeds_at_min_weight_kg": {
+        "weight_kg": 150000,
+        "source_table_weight_label": "WT ≈ 330 (1000 lb units) ≈ 150 t",
+        "v1": 140,
+        "vr": 145,
+        "v2": 150
+      },
+      "v_speeds_at_max_weight_kg": {
+        "weight_kg": 200000,
+        "source_table_weight_label": "WT ≈ 440 (1000 lb units) ≈ 200 t",
+        "v1": 160,
+        "vr": 165,
+        "v2": 170
+      },
+      "takeoff_ground_roll_m_estimate": {
+        "typical_min_m": 1200,
+        "typical_max_m": 2200,
+        "comment": "Estimación para condiciones indicadas (sea level, ISA, TOGA). Distancia hasta 35 ft será sensiblemente mayor; usar tablas oficiales para valores exactos."
+      },
+      "source_for_v_speeds": "A350 takeoff performance / FCOM tables (Flap 1)."
+    },
+    {
+      "weight_min_kg": 200001,
+      "weight_max_kg": 250000,
+      "representative_weight_kg": 225000,
+      "v_speeds_representative_kt": {
+        "v1": 165,
+        "vr": 170,
+        "v2": 175
+      },
+      "v_speeds_at_min_weight_kg": {
+        "weight_kg": 200001,
+        "source_table_weight_label": "WT ≈ 440 (1000 lb units)",
+        "v1": 160,
+        "vr": 165,
+        "v2": 170
+      },
+      "v_speeds_at_max_weight_kg": {
+        "weight_kg": 250000,
+        "source_table_weight_label": "WT ≈ 550 (1000 lb units)",
+        "v1": 170,
+        "vr": 175,
+        "v2": 180
+      },
+      "takeoff_ground_roll_m_estimate": {
+        "typical_min_m": 1800,
+        "typical_max_m": 3000,
+        "comment": "Con peso alto las velocidades y distancias suben mucho; en altitud/OAT altas o con cola de viento aumenta más."
+      },
+      "source_for_v_speeds": "A350 takeoff performance / FCOM tables (Flap 1)."
+    }
+  ],
+  "implementation_tips": {
+    "interpolation": "Si tu simulador necesita velocidades para cualquier peso, interpola linealmente entre filas de tabla o implementa una MCDU-like calculation.",
+    "adjustments": [
+      "Aplica correcciones por altitud (pressure altitude) y OAT antes de usar la tabla.",
+      "Aumenta V1/VR/V2 si el manual/operador indica correcciones por CG o condiciones especiales.",
+      "Si usas FLEX (reduced thrust) revisa límites de TOW y procedimiento; V-speeds pueden ajustarse según el método."
+    ]
+  },
+  "references": [
+    "Airbus A350 aircraft characteristics / performance (AFM/AC documents).",
+    "A350 FCOM / Performance procedure documents.",
+    "General material sobre cálculo de takeoff y ajustes (Skybrary)."
+  ]
+}

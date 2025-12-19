@@ -1,0 +1,56 @@
+{
+  "aircraft": "Airbus A320-200",
+  "max_landing_weight_kg": 66000,
+  "conditions": "Sea level, ISA, dry runway, CONF FULL, CG medio",
+  "flap_setting": "FULL",
+  "notes": "V-speeds and landing distances are estimates for Flaps FULL (use FMGC / airline performance tables for exact VREF and landing distance corrections: temperature, slope, wind, runway condition, reverse/autobrake selection, contamination, etc.).",
+  "entries": [
+    {
+      "weight_min_kg": 50000,
+      "weight_max_kg": 59999,
+      "representative_weight_kg": 55000,
+      "v_speeds_representative_kt": {
+        "vref": 131
+      },
+      "v_speeds_at_min_weight_kg": {
+        "weight_kg": 50000,
+        "vref": 126,
+        "note": "approx. from A320 Vref curve (nearest table entry interpolation)."
+      },
+      "v_speeds_at_max_weight_kg": {
+        "weight_kg": 59999,
+        "vref": 129,
+        "note": "approx. from A320 Vref table (Flaps FULL)."
+      },
+      "landing_distance_m_estimate": {
+        "typical_min_m": 1000,
+        "typical_max_m": 1400,
+        "comment": "Estimación 50 ft → stop, sea level, dry. Use airline performance for exact."
+      },
+      "source_for_v_speeds": "Airbus A320 landing reference speeds (Flaps FULL) and Airbus Aircraft Characteristics."
+    },
+    {
+      "weight_min_kg": 60000,
+      "weight_max_kg": 66000,
+      "representative_weight_kg": 65000,
+      "v_speeds_representative_kt": {
+        "vref": 136
+      },
+      "v_speeds_at_min_weight_kg": {
+        "weight_kg": 60000,
+        "vref": 129
+      },
+      "v_speeds_at_max_weight_kg": {
+        "weight_kg": 66000,
+        "vref": 137,
+        "note": "66 000 kg is MLW for A320-200; the official final approach speed at MLW is ≈136 kt (doc gives 136 kt at MLW 66 000 kg)."
+      },
+      "landing_distance_m_estimate": {
+        "typical_min_m": 1200,
+        "typical_max_m": 1800,
+        "comment": "Estimación 50 ft → stop; para operaciones reales usar tablas oficiales / FMC."
+      },
+      "source_for_v_speeds": "Airbus A320 Aircraft Characteristics; A320 landing reference speed tables."
+    }
+  ]
+}

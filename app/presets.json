@@ -1,0 +1,72 @@
+{
+  "A320": {
+    "w_ref": 73500,
+    "vref_base": 130,
+    "baseGround": 1200,
+    "ldg_vref_base": 130,
+    "ldg_dist_base": 1200
+  },
+  "A321": {
+    "w_ref": 93500,
+    "vref_base": 134,
+    "baseGround": 1400,
+    "ldg_vref_base": 134,
+    "ldg_dist_base": 1400
+  },
+  "A319": {
+    "w_ref": 66000,
+    "vref_base": 123,
+    "baseGround": 1000,
+    "ldg_vref_base": 123,
+    "ldg_dist_base": 1000
+  },
+  "A332": {
+    "w_ref": 233000,
+    "vref_base": 140,
+    "baseGround": 2000,
+    "ldg_vref_base": 140,
+    "ldg_dist_base": 2000
+  },
+  "A333": {
+    "w_ref": 233000,
+    "vref_base": 140,
+    "baseGround": 2000,
+    "ldg_vref_base": 140,
+    "ldg_dist_base": 2000
+  },
+  "A338": {
+    "w_ref": 242000,
+    "vref_base": 142,
+    "baseGround": 2100,
+    "ldg_vref_base": 142,
+    "ldg_dist_base": 2100
+  },
+  "A339": {
+    "w_ref": 242000,
+    "vref_base": 142,
+    "baseGround": 2100,
+    "ldg_vref_base": 142,
+    "ldg_dist_base": 2100
+  },
+  "A359": {
+    "w_ref": 242000,
+    "vref_base": 142,
+    "baseGround": 2100,
+    "ldg_vref_base": 142,
+    "ldg_dist_base": 2100
+  },
+  "A359ULR": {
+    "w_ref": 242000,
+    "vref_base": 142,
+    "baseGround": 2100,
+    "ldg_vref_base": 142,
+    "ldg_dist_base": 2100
+  },
+  "A350-1000": {
+    "w_ref": 292000,
+    "vref_base": 145,
+    "baseGround": 2300,
+    "ldg_vref_base": 145,
+    "ldg_dist_base": 2300
+  }
+}

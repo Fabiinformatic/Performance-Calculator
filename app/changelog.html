@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Changelog — PerfCalc</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body{padding:18px}
+    .changelogCard{max-width:800px;margin:30px auto;background:var(--card);padding:18px;border-radius:10px}
+    .version{margin-bottom:20px}
+    .version h3{margin:0 0 8px 0;color:var(--primary)}
+    .version ul{margin:0;padding-left:20px}
+    .version li{margin-bottom:4px}
+    .backBtn{margin-top:20px;text-align:center}
+  </style>
+</head>
+<body>
+  <div class="changelogCard">
+    <h2 data-key="Changelog">Changelog</h2>
+    <div class="version">
+      <h3>v1.3</h3>
+      <ul>
+        <li data-key="v13_1">Added comprehensive landing performance calculations using aircraft-specific JSON data</li>
+        <li data-key="v13_2">Implemented stop margin visualization with LOW/MED autobrake modes</li>
+        <li data-key="v13_3">Fixed runway selection to update data immediately like takeoff</li>
+        <li data-key="v13_4">Added weight validation and blocking popups for landing</li>
+        <li data-key="v13_5">Improved settings persistence across sessions</li>
+        <li data-key="v13_6">Added Changelog page for version history</li>
+      </ul>
+    </div>
+    <div class="version">
+      <h3>v1.2</h3>
+      <ul>
+        <li data-key="v12_1">Integrated METAR weather data from AVWX and NOAA ADDS</li>
+        <li data-key="v12_2">Added wind components calculation and crosswind warnings</li>
+        <li data-key="v12_3">Enhanced runway animation with proportional bars</li>
+        <li data-key="v12_4">Added sound effects for calculation feedback</li>
+        <li data-key="v12_5">Improved UI responsiveness and error handling</li>
+      </ul>
+    </div>
+    <div class="version">
+      <h3>v1.1</h3>
+      <ul>
+        <li data-key="v11_1">Implemented takeoff performance calculations with V-speeds</li>
+        <li data-key="v11_2">Added aircraft selection and weight validation</li>
+        <li data-key="v11_3">Integrated airport and runway database</li>
+        <li data-key="v11_4">Basic navigation and UI framework</li>
+      </ul>
+    </div>
+    <div class="version">
+      <h3>v1.0</h3>
+      <ul>
+        <li data-key="v10_1">Initial release with Electron app structure</li>
+        <li data-key="v10_2">Basic HTML/CSS/JS framework</li>
+        <li data-key="v10_3">Prototype takeoff calculator interface</li>
+      </ul>
+    </div>
+    <div class="backBtn">
+      <button id="btnBack" class="btn" data-key="Back">Back</button>
+    </div>
+  </div>
+
+  <script>
+    const btnBack = document.getElementById('btnBack');
+    if (btnBack) btnBack.addEventListener('click', () => { window.history.back(); });
+
+    // Translations
+    const translations = {
+      en: {
+        'Changelog': 'Changelog',
+        'Back': 'Back',
+        'v13_1': 'Added comprehensive landing performance calculations using aircraft-specific JSON data',
+        'v13_2': 'Implemented stop margin visualization with LOW/MED autobrake modes',
+        'v13_3': 'Fixed runway selection to update data immediately like takeoff',
+        'v13_4': 'Added weight validation and blocking popups for landing',
+        'v13_5': 'Improved settings persistence across sessions',
+        'v13_6': 'Added Changelog page for version history',
+        'v12_1': 'Integrated METAR weather data from AVWX and NOAA ADDS',
+        'v12_2': 'Added wind components calculation and crosswind warnings',
+        'v12_3': 'Enhanced runway animation with proportional bars',
+        'v12_4': 'Added sound effects for calculation feedback',
+        'v12_5': 'Improved UI responsiveness and error handling',
+        'v11_1': 'Implemented takeoff performance calculations with V-speeds',
+        'v11_2': 'Added aircraft selection and weight validation',
+        'v11_3': 'Integrated airport and runway database',
+        'v11_4': 'Basic navigation and UI framework',
+        'v10_1': 'Initial release with Electron app structure',
+        'v10_2': 'Basic HTML/CSS/JS framework',
+        'v10_3': 'Prototype takeoff calculator interface'
+      },
+      es: {
+        'Changelog': 'Changelog',
+        'Back': 'Volver',
+        'v13_1': 'Agregado cálculos completos de rendimiento de aterrizaje usando datos JSON específicos de aeronave',
+        'v13_2': 'Implementada visualización de margen de parada con modos LOW/MED de autobrake',
+        'v13_3': 'Corregida selección de pista para actualizar datos inmediatamente como en despegue',
+        'v13_4': 'Agregada validación de peso y popups de bloqueo para aterrizaje',
+        'v13_5': 'Mejorada persistencia de ajustes entre sesiones',
+        'v13_6': 'Agregada página de Changelog para historial de versiones',
+        'v12_1': 'Integrado datos METAR de AVWX y NOAA ADDS',
+        'v12_2': 'Agregado cálculo de componentes de viento y advertencias de viento cruzado',
+        'v12_3': 'Mejorada animación de pista con barras proporcionales',
+        'v12_4': 'Agregados efectos de sonido para retroalimentación de cálculo',
+        'v12_5': 'Mejorada responsividad de UI y manejo de errores',
+        'v11_1': 'Implementado cálculos de rendimiento de despegue con V-speeds',
+        'v11_2': 'Agregada selección de aeronave y validación de peso',
+        'v11_3': 'Integrada base de datos de aeropuertos y pistas',
+        'v11_4': 'Marco básico de navegación y UI',
+        'v10_1': 'Lanzamiento inicial con estructura de app Electron',
+        'v10_2': 'Marco básico HTML/CSS/JS',
+        'v10_3': 'Interfaz prototipo de calculadora de despegue'
+      },
+      fr: {
+        'Changelog': 'Changelog',
+        'Back': 'Retour',
+        'v13_1': 'Ajouté des calculs complets de performance d\'atterrissage utilisant des données JSON spécifiques à l\'avion',
+        'v13_2': 'Implémenté la visualisation des marges d\'arrêt avec les modes LOW/MED autobrake',
+        'v13_3': 'Corrigé la sélection de piste pour mettre à jour les données immédiatement comme au décollage',
+        'v13_4': 'Ajouté validation du poids et popups de blocage pour l\'atterrissage',
+        'v13_5': 'Amélioré la persistance des paramètres entre sessions',
+        'v13_6': 'Ajouté page Changelog pour l\'historique des versions',
+        'v12_1': 'Intégré les données METAR d\'AVWX et NOAA ADDS',
+        'v12_2': 'Ajouté calcul des composants du vent et avertissements de vent de travers',
+        'v12_3': 'Amélioré l\'animation de piste avec barres proportionnelles',
+        'v12_4': 'Ajouté effets sonores pour le retour de calcul',
+        'v12_5': 'Amélioré la réactivité UI et gestion d\'erreurs',
+        'v11_1': 'Implémenté calculs de performance de décollage avec V-speeds',
+        'v11_2': 'Ajouté sélection d\'avion et validation du poids',
+        'v11_3': 'Intégré base de données aéroports et pistes',
+        'v11_4': 'Cadre de base navigation et UI',
+        'v10_1': 'Lancement initial avec structure app Electron',
+        'v10_2': 'Cadre de base HTML/CSS/JS',
+        'v10_3': 'Interface prototype calculatrice de décollage'
+      }
+    };
+
+    function translate(lang) {
+      const langData = translations[lang] || translations['es'];
+      document.querySelectorAll('[data-key]').forEach(el => {
+        const key = el.getAttribute('data-key');
+        if (langData[key]) {
+          el.textContent = langData[key];
+        }
+      });
+    }
+
+    const lang = localStorage.getItem('lang') || 'es';
+    translate(lang);
+    document.documentElement.lang = lang;
+  </script>
+</body>
+</html>

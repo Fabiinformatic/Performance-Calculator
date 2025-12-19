@@ -1,0 +1,32 @@
+{
+  "aircraft": "Airbus A321-200",
+  "max_landing_weight_kg": 75500,
+  "conditions": "Sea level, ISA, dry runway, CONF FULL, CG medio",
+  "flap_setting": "FULL",
+  "notes": "A321 MLW ≈ 75 500 kg (variante/forward CG pueden tener otros MLW listados). VREF estimates based on MLW final approach speed and interpolation — use FMGC/OM for exact.",
+  "entries": [
+    {
+      "weight_min_kg": 70000,
+      "weight_max_kg": 75500,
+      "representative_weight_kg": 71500,
+      "v_speeds_representative_kt": {
+        "vref": 136
+      },
+      "v_speeds_at_min_weight_kg": {
+        "weight_kg": 70000,
+        "vref": 134
+      },
+      "v_speeds_at_max_weight_kg": {
+        "weight_kg": 75500,
+        "vref": 140,
+        "note": "75 500 kg = MLW for A321-200; official final approach speed at MLW ≈140 kt (documented)."
+      },
+      "landing_distance_m_estimate": {
+        "typical_min_m": 1300,
+        "typical_max_m": 1900,
+        "comment": "Estimación 50 ft → stop; usar tablas oficiales para planificación exacta."
+      },
+      "source_for_v_speeds": "Airbus A321 Aircraft Characteristics (final approach speed at MLW) and interpolation guidance."
+    }
+  ]
+}

@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Performance Calculator - Takeoff</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+          <h1 class="brand">PerfCalc</h1>
+          <div style="margin-left:auto;display:flex;align-items:center;gap:12px">
+            <div id="versionLabel" style="color:var(--muted);font-size:13px">V1.3</div>
+            <button id="btnTheme" class="btn small" title="Ajustes">⚙️</button>
+            <button id="btnChangelog" class="btn small" title="Changelog">📋</button>
+              <button id="navTakeoff" class="btn small" title="Takeoff">Takeoff</button>
+              <button id="navLanding" class="btn small" title="Landing">Landing</button>
+          </div>
+    </header>
+
+    <main class="grid">
+      <!-- LEFT: Airport + Weather -->
+      <section class="card" id="airportCard">
+        <h2 class="sectionTitle" data-key="Airport">Airport</h2>
+
+        <div class="row">
+        <div id="warnings" style="color: darkred; font-weight:600; margin-top:8px;"></div>
+          <label>ICAO:
+            <input id="icao" placeholder="p.ej. LEMD" />
+          </label>
+          <button id="btnGetMetar" class="btn small btn-green">Get METAR &amp; APT/DATA</button>
+        </div>
+
+        <div class="row rwyRow">
+          <label>Runway:
+            <select id="runwaySelect"><option value="">-- Select --</option></select>
+          </label>
+        </div>
+
+        <div class="row">
+          <label>Runway Length:
+            <input id="runwayLen" type="number" placeholder="m" />
+          </label>
+          <label>Runway Heading:
+            <input id="runwayHeading" type="number" placeholder="Deg" />
+          </label>
+        </div>
+
+        <div class="row">
+          <label>Runway Condition:
+            <select id="runwayCond"><option>Dry</option><option>Wet</option><option>Contaminated</option></select>
+          </label>
+          <label>Airport Elevation:
+            <input id="airportElev" type="number" placeholder="ft" />
+          </label>
+        </div>
+
+        <hr class="sep" />
+
+        <h2 class="sectionTitle" data-key="Weather">Weather</h2>
+
+        <div class="row">
+          <label>QNH:
+            <input id="qnh" type="number" placeholder="hPa" />
+          </label>
+          <label>Temperature:
+            <input id="temp" type="number" placeholder="°C" />
+          </label>
+        </div>
+
+        <div class="row">
+          <label>Wind:
+            <input id="windDir" type="number" placeholder="Deg" />
+            <input id="windSpd" type="number" placeholder="kt" />
+          </label>
+        </div>
+
+        <div id="metarRaw" class="metarBox">METAR: —</div>
+      </section>
+
+      <!-- CENTER: Aircraft + Controls -->
+      <section class="card" id="aircraftCard">
+        <h2 class="sectionTitle" data-key="Aircraft">Aircraft</h2>
+
+        <div class="row">
+          <label>A/C Type:
+            <select id="acType">
+              <option value="A319">A319</option>
+              <option value="A320">A320</option>
+              <option value="A321">A321</option>
+              <option value="A332">A332</option>
+              <option value="A333">A333</option>
+              <option value="A338">A338</option>
+              <option value="A339">A339</option>
+              <option value="A359">A359</option>
+              <option value="A359ULR">A359ULR</option>
+              <option value="A350-1000">A350-1000</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="row">
+          <label>Take Off Weight:
+            <input id="tow" type="number" placeholder="xxxxx kg" />
+          </label>
+          <label>MACTOW:
+            <input id="mactow" type="number" placeholder="xx.x%" />
+          </label>
+        </div>
+
+        <div class="row">
+          <!-- Flex Temp input removed. Flex To Temp will be displayed in results panel. -->
+        </div>
+
+        <div class="row">
+          <label>Flap Config:
+            <select id="conf">
+              <option value="1">1 + F</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="row toggles">
+          <div class="toggleGroup">
+            <div class="labelMini">Anti Ice</div>
+            <button id="antiOn" class="toggle on" data-state="on">ON</button>
+            <button id="antiOff" class="toggle" data-state="off">OFF</button>
+          </div>
+
+          <div class="toggleGroup">
+            <div class="labelMini">Packs</div>
+            <button id="packsOn" class="toggle on" data-state="on">ON</button>
+            <button id="packsOff" class="toggle" data-state="off">OFF</button>
+          </div>
+
+          <div class="toggleGroup">
+            <div class="labelMini">TOGA</div>
+            <button id="togaOn" class="toggle" data-state="on">ON</button>
+            <button id="togaOff" class="toggle on" data-state="off">OFF</button>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="btnCalc" class="btn primary">CALCULATE</button>
+        </div>
+      </section>
+
+      <!-- RIGHT: Visual / Windsock / Results -->
+      <aside class="card" id="visualCard">
+        <div class="windPanel">
+          <div class="windHeading">Wind</div>
+          <div id="windText" class="windText">000 deg / 0kt</div>
+          <div class="windComps">Headwind: <span id="headwind">0</span> kt • Crosswind: <span id="crosswind">0</span> kt</div>
+          <div id="windWarnings"></div>
+          <div class="windsockWrap">
+            <div id="windsock" class="windsock"></div>
+          </div>
+        </div>
+        <div class="rwyVisual">
+          <div id="rwyLabel" class="rwyLabel">RWY —</div>
+          <div class="runway" id="runwayVis">
+            <div class="rwyTopLabel" id="rwyTopLabel">??</div>
+            <div class="takeoffBar" id="takeoffBar"></div>
+            <div class="stopMarker" id="stopMarker">STOP</div>
+            <div class="rwyMidLen" id="rwyMidLen">-- m</div>
+            <div class="centerline"></div>
+            <div class="rwyBottomLabel" id="rwyBottomLabel">??</div>
+          </div>
+        </div>
+
+        <div class="results">
+          <div class="resultsHeader" id="resultsHeader">TAKE OFF RWY <span id="resultsRwy">--</span></div>
+          <div class="resultsGrid">
+            <div class="resultCol">
+              <div class="resultRowLabel">V1</div>
+              <div class="resultValue" id="rV1">--</div>
+            </div>
+            <div class="resultCol">
+              <div class="resultRowLabel">FLP RETR</div>
+              <div class="resultValue" id="rFLP">--</div>
+            </div>
+            <div class="resultCol">
+              <div class="resultRowLabel">STOP MARGIN</div>
+              <div class="resultValue" id="rStop">--</div>
+            </div>
+          </div>
+          <div class="resultsGrid" style="margin-top: 8px;">
+            <div class="resultCol">
+              <div class="resultRowLabel">VR</div>
+              <div class="resultValue" id="rVR">--</div>
+            </div>
+            <div class="resultCol">
+              <div class="resultRowLabel">SLT RETR</div>
+              <div class="resultValue" id="rSLT">--</div>
+            </div>
+            <div class="resultCol">
+              <div class="resultRowLabel">FLEX TO TEMP</div>
+              <div class="resultValue" id="rFlex">--</div>
+            </div>
+          </div>
+          
+          <div class="resultsGrid" style="margin-top: 8px;">
+            <div class="resultCol">
+              <div class="resultRowLabel">V2</div>
+              <div class="resultValue" id="rV2">--</div>
+            </div>
+            <div class="resultCol">
+              <div class="resultRowLabel">CLEAN</div>
+              <div class="resultValue" id="rClean">--</div>
+            </div>
+            <div class="resultCol">
+              <div class="resultRowLabel">FLAPS/THS</div>
+              <div class="resultValue" id="rFlapsThrust">--</div>
+            </div>
+          </div>
+          
+          <div class="resultsGrid" style="margin-top: 8px;">
+            <div class="resultCol">
+              <div class="resultRowLabel">TRANS ALT</div>
+              <div class="resultValue" id="rTransAlt">---</div>
+            </div>
+            <div class="resultCol">
+              <div class="resultRowLabel">THR RED/ACC</div>
+              <div class="resultValue" id="rO">---</div>
+            </div>
+            <div class="resultCol">
+              <div class="resultRowLabel">ENG OUT ACC</div>
+              <div class="resultValue" id="rBraces">--</div>
+            </div>
+          </div>
+
+        </div>
+      </aside>
+    </main>
+
+    <footer class="foot">Minimal performance calculator — Fabiii</footer>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="sound.js"></script>
+  
+  <!-- Settings modal -->
+  <div id="settingsModal" class="modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);align-items:center;justify-content:center;z-index:60">
+    <div style="width:360px;background:var(--card);padding:18px;border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,0.6)">
+      <h3 style="margin:0 0 8px 0;color:var(--muted)">Ajustes</h3>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid rgba(255,255,255,0.03)">
+        <div style="font-size:14px;color:var(--muted)">Modo claro</div>
+        <label class="switch">
+          <input id="themeToggle" type="checkbox">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div style="padding:12px 0;border-top:1px solid rgba(255,255,255,0.03);display:flex;align-items:center;justify-content:space-between">
+        <div style="font-size:14px;color:var(--muted)">Versión</div>
+        <div style="font-weight:700">V1.3 <span style="color:var(--muted);font-weight:400">(Actual)</span></div>
+      </div>
+      <div style="padding-top:12px;display:flex;gap:8px;justify-content:flex-end">
+        <button id="checkUpdate" class="btn small">Buscar actualización</button>
+        <button id="closeSettings" class="btn small">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Warning modal -->
+  <div id="warningModal" class="modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(5px);align-items:center;justify-content:center;z-index:70">
+    <div style="width:400px;background:var(--card);padding:24px;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,0.8);text-align:center">
+      <h3 style="margin:0 0 12px 0;color:#ff6b6b">⚠️ Advertencia</h3>
+      <p id="warningText" style="margin:0 0 20px 0;line-height:1.5"></p>
+      <button id="closeWarning" class="btn">Entendido</button>
+    </div>
+  </div>
+
+  <!-- Update modal -->
+  <div id="updateModal" class="modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(5px);align-items:center;justify-content:center;z-index:70">
+    <div style="width:500px;background:var(--card);padding:24px;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,0.8);text-align:center">
+      <h3 style="margin:0 0 12px 0;color:#4CAF50">📦 Update Available</h3>
+      <p id="updateInfo" style="margin:0 0 20px 0;line-height:1.5"></p>
+      <div id="updateChangelog" style="max-height:200px;overflow-y:auto;margin:0 0 20px 0;padding:10px;background:var(--bg);border-radius:8px;text-align:left;font-size:14px;"></div>
+      <div style="display:flex;gap:10px;justify-content:center;">
+        <button id="updateNow" class="btn">Update Now</button>
+        <button id="updateLater" class="btn">Later</button>
+      </div>
+      <div id="updateProgress" style="margin-top:15px;display:none;">
+        <div style="width:100%;height:8px;background:#ddd;border-radius:4px;overflow:hidden;">
+          <div id="progressBar" style="width:0%;height:100%;background:#4CAF50;transition:width 0.3s;"></div>
+        </div>
+        <p id="progressText" style="margin:5px 0 0 0;font-size:12px;color:var(--muted);">Downloading...</p>
+      </div>
+    </div>
+  </div>
+  <div id="tutorialOverlay" class="tutorial-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:80;color:white;font-size:18px;text-align:center;padding:20px;">
+    <div id="tutorialContent" style="max-width:600px;margin:0 auto;">
+      <p id="tutorialText">Welcome to the tutorial. Click Next to continue.</p>
+      <button id="tutorialNext" class="btn" style="margin-top:20px;">Next</button>
+      <button id="tutorialSkip" class="btn" style="margin-top:20px;margin-left:10px;">Skip Tutorial</button>
+    </div>
+  </div>
+</body>
+</html>

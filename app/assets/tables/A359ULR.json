@@ -1,0 +1,81 @@
+{
+  "aircraft": "Airbus A350-900ULR (A359ULR)",
+  "conditions": "Sea level, ISA, dry runway, TOGA thrust, CG medio",
+  "flap_setting": "1 (1+F)",
+  "notes": "A350-900ULR es la versión ultra long range: frecuentemente con mayor combustible y TOW operativo mayor, por eso las velocidades y distancias tienden a ser superiores. Valores estimados; usar AFM/FCOM/MCDU para operaciones reales.",
+  "entries": [
+    {
+      "weight_min_kg": 180000,
+      "weight_max_kg": 230000,
+      "representative_weight_kg": 205000,
+      "v_speeds_representative_kt": {
+        "v1": 155,
+        "vr": 160,
+        "v2": 165
+      },
+      "v_speeds_at_min_weight_kg": {
+        "weight_kg": 180000,
+        "source_table_weight_label": "WT ≈ 396 (1000 lb units)",
+        "v1": 152,
+        "vr": 157,
+        "v2": 162
+      },
+      "v_speeds_at_max_weight_kg": {
+        "weight_kg": 230000,
+        "source_table_weight_label": "WT ≈ 506 (1000 lb units)",
+        "v1": 165,
+        "vr": 170,
+        "v2": 175
+      },
+      "takeoff_ground_roll_m_estimate": {
+        "typical_min_m": 1400,
+        "typical_max_m": 2600,
+        "comment": "ULR con mucho combustible aumenta distancia requerida; la distancia hasta 35 ft será mayor de lo indicado."
+      },
+      "source_for_v_speeds": "A350-900ULR performance / FCOM tables (Flap 1)."
+    },
+    {
+      "weight_min_kg": 230001,
+      "weight_max_kg": 280000,
+      "representative_weight_kg": 255000,
+      "v_speeds_representative_kt": {
+        "v1": 170,
+        "vr": 175,
+        "v2": 180
+      },
+      "v_speeds_at_min_weight_kg": {
+        "weight_kg": 230001,
+        "source_table_weight_label": "WT ≈ 506 (1000 lb units)",
+        "v1": 168,
+        "vr": 173,
+        "v2": 178
+      },
+      "v_speeds_at_max_weight_kg": {
+        "weight_kg": 280000,
+        "source_table_weight_label": "WT ≈ 618 (1000 lb units)",
+        "v1": 175,
+        "vr": 180,
+        "v2": 185
+      },
+      "takeoff_ground_roll_m_estimate": {
+        "typical_min_m": 2000,
+        "typical_max_m": 3400,
+        "comment": "Peso muy alto → distancias largas. Para UL Rutas Larga resistencia al despegue y gestión de combustible condicionan el cálculo."
+      },
+      "source_for_v_speeds": "A350-900ULR performance / FCOM tables (Flap 1)."
+    }
+  ],
+  "implementation_tips": {
+    "interpolation": "Interpolar entre filas de tabla por peso; considera límite máximo de TOW y restricciones ULR.",
+    "adjustments": [
+      "Corregir por OAT y pressure altitude antes de aplicar tablas.",
+      "ULR puede requerir checks adicionales por configuración de carga y combustible.",
+      "En FLEX reduced thrust comprobar márgenes y límites de uso."
+    ]
+  },
+  "references": [
+    "Airbus A350-900ULR performance data / FCOM (consultar documento oficial).",
+    "Manuales y guías de rendimiento Airbus A350.",
+    "Guías generales sobre cálculo de takeoff (Skybrary)."
+  ]
+}
